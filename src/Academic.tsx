@@ -105,12 +105,15 @@ function Papers(){
 }
 
 export const hasHonors=highlights.awards.length>0
-function CredentialPreview({item}:{item:Credential}){
+function CredentialPreview({item,thumb}:{item:Credential;thumb?:boolean}){
   const modal=useRef<HTMLDialogElement>(null)
   const [broken,setBroken]=useState(false)
   if(!item.image||broken)return null
   return <>
-    <button className="underlink" onClick={()=>modal.current?.showModal()} aria-haspopup="dialog">Preview image</button>
+    {thumb
+      ?<button className="cert-thumb" onClick={()=>modal.current?.showModal()} aria-haspopup="dialog" aria-label={'View '+item.title+' full size'}>
+        <img src={item.image} alt={item.title+' from '+item.issuer} loading="lazy" onError={()=>setBroken(true)}/></button>
+      :<button className="underlink" onClick={()=>modal.current?.showModal()} aria-haspopup="dialog">Preview image</button>}
     <dialog className="certificate" ref={modal} aria-label={item.title} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
       <img src={item.image} alt={item.title+' from '+item.issuer} loading="lazy" onError={()=>{modal.current?.close();setBroken(true)}}/>
       <button className="button" onClick={()=>modal.current?.close()}>Close preview</button>
@@ -121,13 +124,14 @@ function Recognition(){
   if(!hasHonors)return <p className="empty-honors">No awards or certificates listed yet.</p>
   return <div className="honors">
     {categories.filter(key=>entries(key).length>0).map(category=><section id={category} key={category}>
-      <AcademicArt art={category}/>
+      {entries(category).some(item=>item.image)
+        ?<div className="cert-thumbs">{entries(category).map((item,i)=>item.image&&<CredentialPreview key={i} item={item} thumb/>)}</div>
+        :<AcademicArt art={category}/>}
       <h2>{labels[category]}</h2>
       {entries(category).map((item,i)=><article key={i} id={category+'-'+i}>
         <h3>{item.title}</h3>
         <p>{[item.issuer,item.date].filter(Boolean).join(' · ')}</p>
         {item.description&&<p>{item.description}</p>}
-        {item.image&&<CredentialPreview item={item}/>}
         {item.file&&<a className="paper-link" href={item.file} download>Download PDF</a>}
         {linkable(item.url)&&<a className="paper-link" target="_blank" rel="noopener noreferrer" href={item.url}>
           {category==='awards'?'View award':'View certificate'}<ExternalLink size={15}/></a>}
