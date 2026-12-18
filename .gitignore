@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.log
+
+local-data/
+backup/
+
+dist-web/

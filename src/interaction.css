@@ -1,0 +1,71 @@
+:root{--ink:#171717;--paper:#f8f7f4;--green:#16483f;--gold:#c49a53}
+.intro .roles{font-size:clamp(1.125rem,1.65vw,1.45rem);line-height:1.69;color:var(--ink);letter-spacing:-.018em}
+.roles span{display:block}
+.roles a{display:inline-block;font-weight:740;position:relative}
+.roles span+span a{color:var(--green)}
+.roles a:after{content:"";position:absolute;inset:auto 0 .1em;height:2px;background:currentColor;transform-origin:left}
+.demo-cover{display:block}
+.quick input::-webkit-search-cancel-button{display:none}
+@media(max-width:355px){.contact-line a{letter-spacing:-.025em}.contact-line button{margin-right:-6px}}
+.study-copy .field,.teaser-label span{color:var(--green)}
+.honors article .underlink{display:flex}
+.honors section:first-child article{border-color:var(--gold)}
+.topics{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.topics button{min-height:44px;padding:.6rem 1rem;border-radius:3rem;border:1px solid #b8b8b4;font-size:var(--label);font-weight:600}
+.topics button:hover{border-color:#171717}
+.topics button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.finder,.quick button{display:grid;place-items:center;height:44px;width:44px;flex:none;border-radius:50%}
+.finder{margin-left:auto}
+.finder:hover{background:#282828}
+.bar .talk{margin-left:.85rem}
+.quick{color:var(--ink);--accent:#171717;overflow-y:auto}
+.finder:focus-visible{outline-color:white}
+.quick .flexline{padding:.65rem .9rem .65rem 1.4rem;border-bottom:1px solid var(--line)}
+.quick .flexline>svg{flex:none}
+.quick input{font:inherit;color:inherit;background:none;min-width:0;flex:1;border:none;outline:none;padding:.5rem}
+.quick .hits{max-height:min(52dvh,26rem);overflow-y:auto;overscroll-behavior:contain;padding:.55rem}
+.quick .hits a{display:flex;gap:1rem;justify-content:space-between;align-items:center;min-height:48px;padding:.75rem;border-radius:.6rem;font-weight:600}
+.quick .hits a[aria-selected=true]{background:#dfebe4;color:var(--green)}
+.quick .hits span{font-size:var(--label);font-weight:500;color:var(--muted)}
+.quick p{padding:1rem}
+.certificate{width:100vw;height:100dvh;max-width:none;max-height:none;background:#101010;border-radius:0}
+.certificate[open]{display:grid;justify-items:center;place-content:center;gap:1rem}
+.certificate img{max-width:95vw;max-height:80dvh;object-fit:contain}
+.certificate button{background:white;color:black}
+@media(max-width:950px){
+ .bar .talk{margin-left:.2rem}
+ header nav{left:45%}
+}
+@media(max-width:760px){
+ header nav{left:50%}
+ .intro .roles{font-size:clamp(1rem,4.5vw,1.3rem)}
+}
+@media(max-width:355px){
+ .bar .talk{padding-inline:9px}.bar .toggle{margin-left:0}.finder{width:36px}
+ .intro .roles{letter-spacing:-.03em}
+}
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root){animation:page-out .18s ease-in both}
+ ::view-transition-new(root){animation:page-in .28s .09s ease-out both}
+ @keyframes page-in{from{opacity:0;transform:translateY(9px)}}
+ @keyframes page-out{to{opacity:0}}
+ .intro .greeting video{transition:scale .55s cubic-bezier(.2,.7,.2,1),translate .55s ease}
+ .intro:has(.roles a:is(:hover,:focus-visible)) video{scale:1.04;translate:-1.6% 0}
+ .intro:has(.roles span+span a:is(:hover,:focus-visible)) video{scale:1.04;translate:1.6% 0}
+ .roles.entered span{animation:letter-rise .65s cubic-bezier(.21,.72,.2,1) var(--lead,0s) backwards}
+ .roles.entered span+span{animation-delay:calc(var(--lead,0s) + .14s)}
+ .roles a:is(:hover,:focus-visible):after{animation:ink-line .45s ease-out}
+ @keyframes ink-line{from{scale:0 1}to{scale:1 1}}
+ .orbit-card:hover .orbit-tile{transform:translate(var(--pull-x,0px),var(--pull-y,0px))}
+ .orbit-card:hover{--edge:clamp(0%,calc(50% - var(--x) - var(--pull-x,0px)),100%)}
+ dialog[data-night][open]:not(.closing){animation:none}
+ .topics button{transition:background-color .3s,color .3s,border-color .3s}
+}
+@media(prefers-reduced-motion:reduce){
+ .orbit-card:hover .orbit-tile{transform:none}
+}
+img.academic-art,img.preview{object-fit:cover}
+img.preview{aspect-ratio:320/204}
+.draft-back{position:fixed;bottom:14px;left:14px;background:#16483f;color:white;padding:12px 18px;z-index:10;border-radius:24px;font-size:.875rem}
+

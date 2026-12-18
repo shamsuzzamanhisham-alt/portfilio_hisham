@@ -1,0 +1,37 @@
+HISHAM | PORTFOLIO BACKUP
+18 December 2026
+
+Keep this ZIP private. It includes your CV, contact details and unpublished draft.
+
+RUN ON WINDOWS
+1. Extract the entire ZIP into a writable folder.
+2. Install Node.js 24 or later from https://nodejs.org/ if needed.
+3. Double-click Start Portfolio.cmd and keep the window open.
+4. Open http://127.0.0.1:4637/ or http://127.0.0.1:4637/admin/
+5. Visitors need no login. For the dashboard, use hisham and the temporary password shown in that window.
+
+On macOS or Linux, run "node scripts/portable.mjs" from this folder.
+The included build runs without npm install. Do not open index.html directly.
+Press Ctrl+C to stop. Each start creates a fresh local password.
+
+YOUR CONTENT
+The local copy starts with published content and a saved draft. Preview the
+draft in the dashboard. Publishing here only updates the local copy. Saved
+changes and uploads survive restarts in local-data. To restore the original
+snapshot, stop the server and move local-data out of this folder.
+The backup folder contains the hosted dashboard export. The default CV lives
+in public/Hisham-CV.pdf. Videos are in public and originals.
+
+DEVELOPMENT AND HOSTING
+README.md explains the source and the separate npm development preview.
+After editing the source, run npm ci and npm run build, then restart the launcher.
+The backend build is dist/server/index.js, run on Render by server/render.mjs with
+a private Supabase Storage bucket. The public site is built separately for Netlify.
+See DEPLOYMENT.md. A fresh deployment starts from source defaults. To restore this
+snapshot, upload backup/snapshot-v1.json as studio/snapshot-v1.json to the bucket,
+and any files under backup/media/ as media/<filename>. Never overwrite a newer live
+snapshot.
+
+The live portfolio is public. The editor, previews and unpublished uploads require admin sign-in. The online password, active sessions, hosting credentials, dependency cache
+and repository history are excluded. Keep the online password separate.
+

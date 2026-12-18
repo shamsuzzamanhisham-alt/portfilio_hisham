@@ -1,0 +1,13 @@
+[build]
+  command = "npm ci --include=dev --ignore-scripts && npm run build:web"
+  publish = "dist-web"
+
+[build.environment]
+  NODE_VERSION = "24"
+  OUT_DIR = "dist-web"
+  # Also set VITE_API_URL (your Render address) in Netlify's site settings.
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

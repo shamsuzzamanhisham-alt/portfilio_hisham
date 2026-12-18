@@ -1,0 +1,36 @@
+{
+  "research": [
+    {
+      "id": "da-mamba",
+      "title": "DA-Mamba for ECG classification",
+      "area": "Signal processing",
+      "art": "signal",
+      "summary": "How do patterns across time and across leads help a model classify a 12-lead ECG?",
+      "detail": "I study ECG recordings from PTB-XL using a dual-axis Mamba architecture. One axis follows each signal over time. The other compares leads. I evaluate robustness and how closely the model’s confidence matches its accuracy.",
+      "methods": ["PTB-XL", "State-space models", "Calibration"],
+      "paperUrl": ""
+    },
+    {
+      "id": "dt4peis",
+      "title": "Parasite egg detection",
+      "area": "Computer vision",
+      "art": "vision",
+      "summary": "Can a segmentation model distinguish 11 classes of parasite eggs from the background in microscopy images?",
+      "detail": "For DT4PEIS, I compare supervised and semi-supervised learning for image segmentation. My experiments include DeepLabV3 with a ResNet-50 backbone and Mamba-based models.",
+      "methods": ["DT4PEIS", "DeepLabV3", "ResNet-50"],
+      "paperUrl": ""
+    },
+    {
+      "id": "diabetes",
+      "title": "Diabetes prediction",
+      "area": "Explainable machine learning",
+      "art": "data",
+      "summary": "Which features influence predictions from a neural network and a tree-based model?",
+      "detail": "I compare a neural network with XGBoost on a dataset of about 100,000 records. I use SMOTE to address class imbalance, tune model parameters and examine how individual features influence predictions with SHAP.",
+      "methods": ["XGBoost", "SMOTE", "SHAP"],
+      "paperUrl": ""
+    }
+  ],
+  "awards": [],
+  "certificates": []
+}

@@ -1,0 +1,54 @@
+.gallery-page{
+  position:relative;isolation:isolate;
+  background:linear-gradient(90deg,#111 50%,#fff 50%);
+}
+.gallery-page button:focus-visible{outline-color:#999}
+.sky{pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:-1}
+.stars{width:50%;height:100%;position:relative}
+.stars i{position:absolute;width:2px;height:2px;background:#fff9e7;border-radius:100%}
+.stars i:nth-child(5n){width:5px;height:5px;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.ring-center :is(h1,h2){
+  background:linear-gradient(90deg,#fff 50%,#080808 50%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  padding:.1em .12em .18em .08em;
+}
+.ring-center{pointer-events:none}
+/* Keep each track centered on the card path and behind the artwork. */
+.orbit::before,.orbit::after{
+  content:"";position:absolute;inset:-.5px;z-index:-1;
+  border:1px solid #fff;border-radius:inherit;pointer-events:none;
+  clip-path:inset(0 50% 0 0);
+}
+.orbit::after{border-color:#000;clip-path:inset(0 0 0 50%)}
+/* The card's x-coordinate drives the two complementary clips, even mid-drag. */
+.orbit-card{
+  --edge:clamp(0%,calc(50% - var(--x)),100%);
+  border-radius:clamp(8px,2.1cqw,16px);
+  box-shadow:0 6px 18px #00000012,0 1px 4px #00000009;
+  transition:box-shadow .25s;
+}
+.orbit-tile.night{
+  color:white;background:#262628;border-color:#fff;
+  clip-path:inset(0 calc(100% - var(--edge)) 0 0);
+}
+.orbit-tile.day{
+  color:#000;background:white;border-color:#000;
+  clip-path:inset(0 0 0 var(--edge));
+}
+.orbit-name svg{color:currentColor}
+@media(hover:hover){
+ .orbit-card:hover{box-shadow:0 10px 26px #0003}
+ .orbit-card:hover .orbit-tile{transform:translateY(-3px);border-color:currentColor}
+}
+.ring-peek[data-night=true],dialog[data-night=true]{
+  color-scheme:dark;
+  --paper:#212122;--ink:#fff;--accent:#fff;--muted:#d2d2d3;--line:#444;
+  color:var(--ink);background:var(--paper);border-color:var(--line);
+}
+.ring-peek strong{color:inherit}
+dialog[data-night=true] .button{color:#111;background:white}
+dialog[data-night=true] .tools li{background:#38383a;color:#fafafa}
+dialog[data-night=true] .round{border-color:#666}
+dialog[data-night=true] :is(.round,.close):hover{background:white;color:black}
+dialog[data-night=true] .git-link:hover{text-decoration:underline}
+@media(forced-colors:active){.ring-center :is(h1,h2){color:CanvasText}}

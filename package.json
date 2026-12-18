@@ -1,0 +1,25 @@
+{
+  "name": "hisham-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && node scripts/local.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/build-worker.mjs",
+    "build:web": "tsc --noEmit && vite build && node scripts/netlify-prep.mjs",
+    "start": "node server/render.mjs",
+    "preview": "node scripts/local.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "lucide-react": "0.546.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "vite": "6.4.3",
+    "typescript": "5.8.3"
+  }
+}
