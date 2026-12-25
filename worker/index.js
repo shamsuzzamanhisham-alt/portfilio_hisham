@@ -64,7 +64,10 @@ export function portfolio({assets,template,adminPage,seed}){
         case 'discard':state.draft=null;break
         case 'publish':
           check(state.draft,'Save a draft before publishing.')
-          state.live=state.draft;state.draft=null;state.publishedAt=new Date().toISOString()
+          // Imported drafts must pass the same checks as dashboard edits.
+          state.live=await validated(state.draft,bucket,state.live)
+          state.draft=null
+          state.publishedAt=new Date().toISOString()
           break
         default:check(false,'Unknown operation.')
       }
@@ -106,7 +109,7 @@ export function portfolio({assets,template,adminPage,seed}){
     try{return await handle(req,env)}
     catch(e){
       if(e instanceof Response)return e
-      console.error('Portfolio storage error',e.name,e.message?.slice(0,140))
+      console.error('Portfolio storage error',e.name)
       return Response.json({error:'Storage unavailable. Please retry.'},{status:503,headers:privateHeaders})
     }
   }}
