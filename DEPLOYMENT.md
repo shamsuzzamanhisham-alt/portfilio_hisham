@@ -18,7 +18,22 @@ Push this folder to a private GitHub repository first. `.gitignore` already excl
 node scripts/make-auth.mjs
 ```
 
-Save the password. Copy the `PORTFOLIO_AUTH` value for step 3.
+Run this locally without arguments, in a private terminal. Store the generated password in your password manager. Copy only the `PORTFOLIO_AUTH` value into Render. The new `v2:` format uses PBKDF2-HMAC-SHA256 with 600,000 iterations. Existing credentials work unchanged at the old cost until you rotate them. Deploy the updated server before rotating. An older server cannot read v2 credentials.
+
+### Enable an authenticator app (recommended)
+
+1. Generate a 32-character Base32 secret locally in a private terminal using the command below. Save a secure recovery copy. Never put it in GitHub, Netlify, build logs or a public environment variable.
+2. Add a time-based entry to your authenticator app with this key. Use SHA-1, six digits and a 30-second period.
+3. Set `PORTFOLIO_TOTP` on the Render backend only, using the same uppercase key without spaces. Redeploy and confirm that sign-in asks for a code. Setting or changing the key invalidates current sessions. The server allows one step of clock drift and records accepted steps to prevent reuse.
+4. If you lose your authenticator, use your recovery copy or replace the key through your secured Render account. Rotate the password too. Protect Render and GitHub with MFA.
+
+```sh
+node -e "const b=require('node:crypto').randomBytes(32); console.log(Array.from(b,n=>'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'[n%32]).join(''))"
+```
+
+Omitting `PORTFOLIO_TOTP` keeps password-only access. A present but malformed key blocks sign-in. A rollback to code without MFA removes this protection.
+
+The single admin account allows eight failed or pending sign-ins per source and 24 overall in a rolling ten-minute window. Missing source addresses share a limit. Successful logins release only their own reservation. Existing sessions remain usable during throttling. Keep one Render instance because the Supabase write queue runs in one process. Before scaling, move conditional updates to a transactional store. Check sign-in, logout and draft publication with a private staging bucket before release.
 
 ## 3. Render (backend)
 
