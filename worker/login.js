@@ -1,4 +1,4 @@
-export function loginPage(next,error){
+export function loginPage(next,error,mfa){
   const admin=next.startsWith('/admin')
   return `<!doctype html>
 <html lang="en"><head>
@@ -32,6 +32,7 @@ small a{color:#16483f;text-underline-offset:.2em}
 <input type="hidden" name="next" value="${next}">
 <label>Username<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64"></label>
 <label>Password<input type="password" name="password" autocomplete="current-password" required maxlength="200"></label>
+${mfa?'<label>Authenticator code<input type="text" name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6"></label>':''}
 ${error?'<p role="alert">'+error+'</p>':''}
 <button type="submit">Sign in</button>
 </form><small><a href="/">View public portfolio</a></small>
