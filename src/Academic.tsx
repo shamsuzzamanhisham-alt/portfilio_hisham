@@ -105,38 +105,50 @@ function Papers(){
 }
 
 export const hasHonors=highlights.awards.length>0
-function CredentialPreview({item,thumb}:{item:Credential;thumb?:boolean}){
+function CredentialCard({item,category,index}:{item:Credential;category:Category;index:number}){
   const modal=useRef<HTMLDialogElement>(null)
   const [broken,setBroken]=useState(false)
-  if(!item.image||broken)return null
-  return <>
-    {thumb
-      ?<button className="cert-thumb" onClick={()=>modal.current?.showModal()} aria-haspopup="dialog" aria-label={'View '+item.title+' full size'}>
-        <img src={item.image} alt={item.title+' from '+item.issuer} loading="lazy" onError={()=>setBroken(true)}/></button>
-      :<button className="underlink" onClick={()=>modal.current?.showModal()} aria-haspopup="dialog">Preview image</button>}
-    <dialog className="certificate" ref={modal} aria-label={item.title} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
-      <img src={item.image} alt={item.title+' from '+item.issuer} loading="lazy" onError={()=>{modal.current?.close();setBroken(true)}}/>
+  const id=category+'-'+index
+  const meta=[item.issuer,item.date].filter(Boolean).join(' · ')
+  const image=item.image && !broken ? item.image : undefined
+  const alt=item.issuer ? item.title+' from '+item.issuer : item.title
+  return <article className="credential" id={id} aria-labelledby={id+'-title'}>
+    {image&&<button className="cert-thumb" onClick={()=>modal.current?.showModal()}
+      aria-haspopup="dialog" aria-label={'View '+item.title+' full size'}>
+      <img src={image} alt={alt} loading="lazy" onError={()=>setBroken(true)}/>
+    </button>}
+    <div className="credential-copy">
+      <h3 id={id+'-title'}>{item.title}</h3>
+      {meta&&<p className="credential-meta">{meta}</p>}
+      {item.description&&<p>{item.description}</p>}
+      {(item.file||linkable(item.url))&&<div className="credential-links">
+        {item.file&&<a className="paper-link" href={item.file} download aria-label={'Download PDF for '+item.title}>
+          <FileText size={16} aria-hidden="true"/>Download PDF</a>}
+        {linkable(item.url)&&<a className="paper-link" target="_blank" rel="noopener noreferrer" href={item.url}>
+          {category==='awards'?'View award':'View certificate'}<ExternalLink size={15} aria-hidden="true"/></a>}
+      </div>}
+    </div>
+    {image&&<dialog className="certificate" ref={modal} aria-label={item.title}
+      onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
+      <img src={image} alt={alt} loading="lazy" onError={()=>{modal.current?.close();setBroken(true)}}/>
       <button className="button" onClick={()=>modal.current?.close()}>Close preview</button>
-    </dialog>
-  </>
+    </dialog>}
+  </article>
 }
+
 function Recognition(){
   if(!hasHonors)return <p className="empty-honors">No awards or certificates listed yet.</p>
   return <div className="honors">
-    {categories.filter(key=>entries(key).length>0).map(category=><section id={category} key={category}>
-      {entries(category).some(item=>item.image)
-        ?<div className="cert-thumbs">{entries(category).map((item,i)=>item.image&&<CredentialPreview key={i} item={item} thumb/>)}</div>
-        :<AcademicArt art={category}/>}
-      <h2>{labels[category]}</h2>
-      {entries(category).map((item,i)=><article key={i} id={category+'-'+i}>
-        <h3>{item.title}</h3>
-        <p>{[item.issuer,item.date].filter(Boolean).join(' · ')}</p>
-        {item.description&&<p>{item.description}</p>}
-        {item.file&&<a className="paper-link" href={item.file} download>Download PDF</a>}
-        {linkable(item.url)&&<a className="paper-link" target="_blank" rel="noopener noreferrer" href={item.url}>
-          {category==='awards'?'View award':'View certificate'}<ExternalLink size={15}/></a>}
-      </article>)}
-    </section>)}
+    {categories.map(category=>{
+      const items=entries(category)
+      if(!items.length)return null
+      return <section id={category} key={category} aria-labelledby={category+'-heading'}>
+        <h2 id={category+'-heading'}>{labels[category]}</h2>
+        <div className="credential-grid">
+          {items.map((item,i)=><CredentialCard key={i} item={item} category={category} index={i}/>)}
+        </div>
+      </section>
+    })}
   </div>
 }
 
