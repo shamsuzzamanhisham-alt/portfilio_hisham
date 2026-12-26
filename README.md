@@ -1,45 +1,78 @@
-# Hisham’s portfolio
+# Hisham’s Portfolio
 
-## Owner guide
+<img src="https://skillicons.dev/icons?i=react,ts,vite,nodejs,supabase,netlify" alt="React, TypeScript, Vite, Node.js, Supabase and Netlify" height="44">
 
-Visitors can view the published portfolio, phone number, email and CV without signing in. Open /admin/ to manage it with your private username and password. Never share your editor login. Sign out from the dashboard. Sessions expire after four hours. Choose a section. Save draft persists changes privately across your devices. Open Preview to review them. Publish changes applies the whole draft immediately to the existing audience. Discard draft removes all pending edits. Delete removes an entry from the draft, and takes effect on the portfolio after publishing. If you get a conflict warning, copy unsaved text and reload the latest draft.
+[Visit the portfolio](https://shaikhhisham.netlify.app/) · [Local setup](#local-setup) · [Deployment](./DEPLOYMENT.md)
 
-Use Projects to add, edit, reorder or remove wheel cards. Keep published URL slugs stable. Use Research for paper PDFs, external HTTPS links and cover images. Awards and Certificates accept document PDFs, images and verification links. The CV section replaces both CV downloads together. Use PNG, JPEG or WebP up to 6 MB and PDF up to 15 MB. Uploaded objects are private until referenced by published content. Removing their references hides them from visitors. It does not purge underlying objects from storage.
+A personal site with a rotating project gallery, interactive demos and a private editor. Visitors can explore projects, search by technology and download published documents. The editor separates draft changes from the public site.
 
-## Development
+## Explore the site
 
-Run npm ci using Node 24, then npm run dev. Rebuild and restart after edits. The local preview uses an in-memory test bucket and a temporary local password only on loopback. Never expose or deploy the local preview server.
+| Feature | Try it | Source |
+| --- | --- | --- |
+| Project gallery | Drag or swipe the wheel, then open a project. Keyboard users can focus a card and press Enter. | [Project wheel](./src/ProjectWheel.tsx) |
+| Interactive examples | Try a cart, task board or visual settings in the browser. The demos use local state. | [Playground](./src/Playground.tsx) |
+| Quick search | Press Ctrl+K or ⌘K to find a project or technology. | [Quick find](./src/QuickFind.tsx) |
+| Certificates | Select a thumbnail to see the full image alongside the option to download the document. | [Academic pages](./src/Academic.tsx) |
+| Publishing | Save edits privately, check the preview and publish when ready. | [Studio](./src/Studio.tsx) |
 
-The backend build (scripts/build-worker.mjs) emits dist/server/index.js, which server/render.mjs runs on Render with Supabase Storage. The static frontend is built with npm run build:web and hosted on Netlify. See DEPLOYMENT.md. Configure PORTFOLIO_AUTH as a Render environment variable. Generate it with node scripts/make-auth.mjs. Replace it and redeploy to rotate access and invalidate sessions. Uploaded objects stay in the private Supabase bucket. This private export includes a copy of the live content and draft in backup/. See START HERE.txt for the local launcher and restore instructions. The initial data files are defaults for a fresh bucket. Once a snapshot exists, edit the portfolio through /admin/ on the Render address.
+## Local setup
 
-## Content
+Use Node.js 24 and npm. From a fresh checkout, run the following commands.
 
-- Edit the introduction, education, skills, phone and email in src/main.tsx. Contact uses mailto and tel, with a clipboard shortcut.
-- The initial project list is in src/catalog.mjs. Add a repo field such as `repo: "https://github.com/owner/repository"` to a project only when you have its actual URL. Omitting the field shows “Repository coming soon” in the dialog and individual page. The GitHub profile appears in Contact and the footer.
-- The Worker serves project URLs from published records. Keep each slug unique and stable for shared links. The gallery uses src/rings.mjs to balance the visible projects across rotating rings. Each holds up to eight projects. With nine projects the inner ring holds four and the outer holds five. New slugs get an initials illustration by default. Hover or focus for a preview, then click, tap or press Enter for the full dialog. Use Try demo to open an interactive page or View project for entries without a demo. Drag or swipe to turn the rings. Reduced motion starts paused. All projects appear together. The cards travel along a circular path with their angle fixed at zero.
-- The skills examples in src/main.tsx link to projects by name. Project popups use SVG concept illustrations. Five project pages include small interactive examples.
-- Replace public/Hisham-CV.pdf with your approved CV if available. This version summarizes the supplied portfolio. Verify the project descriptions and contact information before public release.
-- The homepage introduction and section entrances are in src/landing.ts and src/landing.css. Direct section links, back navigation and reduced motion skip the intro. Scroll, touch or keyboard input dismisses it immediately.
-- The homepage Projects section (#work) and the standalone gallery use src/day-night.css. Night and day versions of each card are clipped at the screen midpoint using the same horizontal position that places the card. Change the two illustration variants in src/Work.tsx or src/FoodArt.tsx.
-- General styling lives in src/style.css, src/carousel.css and src/projects.css. Fraunces and Plus Jakarta Sans are local with their license files in public.
+```bash
+git clone https://github.com/shamsuzzamanhisham-alt/portfilio_hisham.git
+cd portfilio_hisham
+npm ci
+npm run dev
+```
 
-Run `node --test scripts/*.test.mjs` after building to check gallery layout, access controls and file publication.
+Open [the site](http://127.0.0.1:4637/) or [the local editor](http://127.0.0.1:4637/admin/). The terminal prints temporary sign-in details for local testing. The preview runs on loopback and uses in-memory storage. Restarting resets local edits. Keep this test server local.
 
-## Interactive examples
+The development command builds the application before serving it. Stop the server and run the command again after source changes.
 
-The registry in `src/Playground.tsx` maps each project slug to a standalone browser demo. The cart, task board, visual settings and rate limit are local examples. No network requests or transactions are made by these examples.
+## How publishing works
 
-The research demos in `src/ResearchLab.tsx` use synthetic data or illustrations, independent of the actual studies. Keep the example labels until replacing these with approved results. New research entries fall back to the selected artwork.
+```mermaid
+flowchart LR
+    V[Visitor] --> N[Netlify site]
+    N -->|Published content| R[Render API]
+    E[Owner editor] -->|Save or publish| R
+    R --> S[(Supabase Storage)]
+```
 
-Use Ctrl+K or Command+K to find work by name, technology or research method. The header search also works on touchscreens. Choosing a topic in Contact pre-fills the subject in the email link. The visitor sends the email from their own mail app.
+The [Render server](./server/render.mjs) runs the built [application handler](./worker/index.js). [Supabase Storage](./server/supabase-bucket.mjs) holds documents and content snapshots. The static frontend is built separately for Netlify.
 
-## Animation
+<details>
+<summary><strong>Owner guide</strong> · Drafts, media and access</summary>
 
-The greeting and desk clips play at normal speed and loop while visible. Each pauses out of view and starts again on re-entry from either direction. Scrolling inside a section never changes playback time. The player and timeline still allow manual pause, resume and seeking. Reduced motion leaves each clip on its poster until enabled.
+- Sign in at `/admin/` on the backend host. Sign out when finished. Sessions expire after four hours.
+- **Save draft** keeps changes private. **Preview** shows the draft. **Publish changes** publishes the entire draft. **Discard draft** removes pending edits. If you see a conflict, copy unsaved text and reload the latest draft before editing again.
+- Keep project slugs stable so existing links keep working. Removing an entry affects the public site after publication.
+- Upload PNG, JPEG or WebP images up to 6 MB and PDFs up to 15 MB. Files become public when referenced by published content. Removing all public references hides the file without purging the stored object.
+- Check both CV download links after replacing the CV. Verify contact details and document contents before publication.
+- Follow the [deployment guide](./DEPLOYMENT.md) for host configuration. Generate the editor authentication value using `node scripts/make-auth.mjs`. Keep it in the host environment, never in Git. Rotate it by replacing the value and redeploying.
 
-The full recordings are in originals. The greeting uses the first 23 frames and returns to the initial pose. The desk loop starts at frame 132, includes the coffee break and goodbye, and returns to the keyboard. Each has a smaller mobile variant. Use silent H.264 at 24 fps with yuv420p and faststart for replacements. The range controls read the duration from the media.
+</details>
 
-## Type
+<details>
+<summary><strong>Development notes</strong> · Content, motion and styling</summary>
 
-The six main sizes are defined in src/style.css as label, body, lead-size, sub, section and title. The smallest project tiles fit their text to the orbit radius.
+- The [homepage](./src/main.tsx) contains the introduction, education, skills and contact details. The [catalog](./src/catalog.mjs) seeds fresh storage. Once a snapshot exists, use the editor to manage the published project list.
+- [Ring layout](./src/rings.mjs) distributes projects around the gallery. The [day and night styles](./src/day-night.css) control the split illustrations. The [landing sequence](./src/landing.ts) respects reduced motion and direct section links.
+- [Motion controls](./src/Motion.tsx) pause clips outside the viewport. Use silent H.264 at 24 fps with yuv420p and faststart for replacements. Source clips are in [originals](./originals).
+- [Global styles](./src/style.css) define typography. The fonts and their licenses are in [public](./public).
 
+</details>
+
+## Checks and builds
+
+Run these commands from the repository root with a shell that expands wildcards.
+
+```bash
+npm run typecheck
+npm run build
+node --test scripts/*.test.mjs
+```
+
+The tests cover [gallery layout](./scripts/rings.test.mjs), [access](./scripts/access.test.mjs) and [publication controls](./scripts/security.test.mjs). For deployment, `npm run build:web` prepares the Netlify frontend and `npm start` runs the configured Render server after the backend build.
